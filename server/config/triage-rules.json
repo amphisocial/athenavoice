@@ -1,0 +1,51 @@
+{
+  "_comment": "Clinician-reviewable triage tree. Order matters: the first matching tier wins, most urgent first. Keywords are matched case-insensitively against the caller's described symptoms. This is a demo rule set — a clinician should own and sign off on the real one.",
+  "tiers": [
+    {
+      "level": "EMERGENCY",
+      "disposition": "Call 911 / go to the ER now",
+      "queue": "priority",
+      "say": "Based on what you've described, this may be a medical emergency. Please hang up and call 911, or go to your nearest emergency room right away.",
+      "keywords": [
+        "chest pain", "pressure in chest", "can't breathe", "cannot breathe",
+        "shortness of breath", "trouble breathing", "stroke", "face droop",
+        "slurred speech", "weak on one side", "numbness on one side",
+        "unconscious", "unresponsive", "passed out", "fainted",
+        "severe bleeding", "bleeding won't stop", "coughing up blood",
+        "suicidal", "kill myself", "overdose", "seizure", "anaphylaxis",
+        "throat closing", "blue lips", "no pulse"
+      ]
+    },
+    {
+      "level": "URGENT",
+      "disposition": "Same-day visit or nurse callback",
+      "queue": "same_day",
+      "say": "This sounds like it should be seen today. I can book you the next same-day appointment, or have a nurse call you back shortly — which would you prefer?",
+      "keywords": [
+        "high fever", "fever 103", "fever for", "dehydrated", "vomiting blood",
+        "severe pain", "worst pain", "can't keep fluids", "broken bone",
+        "deep cut", "stitches", "head injury", "concussion", "allergic reaction",
+        "rash spreading", "infection spreading", "pregnant and bleeding",
+        "severe abdominal pain", "kidney stone", "migraine won't"
+      ]
+    },
+    {
+      "level": "ROUTINE",
+      "disposition": "Schedule a standard appointment",
+      "queue": "routine",
+      "say": "I can get you scheduled. Let me find the next available appointment that works for you.",
+      "keywords": [
+        "cough", "cold", "sore throat", "earache", "sinus", "checkup",
+        "follow up", "follow-up", "refill", "prescription", "physical",
+        "rash", "back pain", "knee pain", "headache", "allergies",
+        "annual", "lab results", "blood work", "vaccine", "flu shot"
+      ]
+    }
+  ],
+  "default": {
+    "level": "ROUTINE",
+    "disposition": "Schedule a standard appointment",
+    "queue": "routine",
+    "say": "I can help you book an appointment. Let me find the next available time."
+  }
+}

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AthenaBot — White-label Healthcare Voice AI</title>
+<meta name="description" content="A HIPAA-ready voice agent that answers every call, books appointments, and routes patients to the right level of care. White-label for partners." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c0f14;--panel:#13171f;--panel2:#1a212b;--line:#262e3a;
+    --gold:#C8A86A;--gold-2:#E6CF92;--bone:#ECE7DD;--text:#D5D9E0;--muted:#878f9c;
+    --sage:#8a9a76;--red:#E0625B;--amber:#E6B95C;
+    --display:"Fraunces",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ink);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 26px}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  nav{position:sticky;top:0;z-index:50;background:rgba(12,15,20,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .row{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:19px;color:var(--bone)}
+  .brand b{color:var(--gold);font-weight:600}
+  .nav-right{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .nav-right a{color:var(--gold)}
+
+  .hero{padding:84px 0 60px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(820px 420px at 78% -10%,rgba(200,168,106,.13),transparent 60%);pointer-events:none}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  @media(max-width:880px){.hero .wrap{grid-template-columns:1fr;gap:36px}}
+  h1{font-family:var(--display);font-weight:600;color:var(--bone);font-size:clamp(34px,4.8vw,52px);line-height:1.05;letter-spacing:-.015em;margin:18px 0 0}
+  h1 em{font-style:italic;color:var(--gold)}
+  .lead{margin-top:18px;font-size:17px;color:var(--muted);max-width:32em}
+  .pills{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+  .pill{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:5px 12px}
+
+  /* demo */
+  .demo{background:linear-gradient(180deg,var(--panel),#10141b);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px -42px rgba(0,0,0,.85)}
+  .demo-top{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .demo-top .dot{width:10px;height:10px;border-radius:50%}
+  .demo-title{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-left:6px}
+  .demo-body{padding:18px 18px 20px}
+  .demo-body label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+  .demo-body textarea{width:100%;margin-top:8px;background:#0c1016;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px 13px;font-family:var(--sans);font-size:14px;resize:vertical;min-height:74px}
+  .demo-body textarea:focus{outline:none;border-color:var(--gold)}
+  .ex{margin-top:10px;display:flex;flex-wrap:wrap;gap:7px}
+  .ex button{font-family:var(--mono);font-size:11px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:7px;padding:5px 9px;cursor:pointer;transition:.18s}
+  .ex button:hover{border-color:var(--gold);color:var(--bone)}
+  .run{margin-top:13px;width:100%;background:var(--gold);color:var(--ink);border:none;border-radius:10px;padding:12px;font-weight:600;font-size:15px;cursor:pointer;transition:.18s}
+  .run:hover{background:var(--gold-2)}
+  .out{margin-top:15px;min-height:48px}
+  .verdict{border:1px solid var(--line);border-radius:12px;padding:15px 16px;display:none}
+  .verdict.show{display:block;animation:rise .4s}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .vlevel{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  .vdisp{color:var(--bone);font-size:16px;margin-top:6px;font-weight:600}
+  .vsay{color:var(--muted);font-size:14px;margin-top:8px}
+  .vmeta{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:11px;border-top:1px solid var(--line);padding-top:10px}
+  .lvl-EMERGENCY{color:var(--red)} .lvl-URGENT{color:var(--amber)} .lvl-ROUTINE{color:var(--sage)}
+  .bord-EMERGENCY{border-color:rgba(224,98,91,.5)} .bord-URGENT{border-color:rgba(230,185,92,.45)} .bord-ROUTINE{border-color:rgba(138,154,118,.4)}
+
+  section{padding:74px 0;border-top:1px solid var(--line)}
+  .sec-head{max-width:620px}
+  .sec-head h2{font-family:var(--display);font-weight:600;color:var(--bone);font-size:clamp(26px,3.4vw,36px);margin:12px 0 0;letter-spacing:-.01em}
+  .sec-head p{margin-top:12px;color:var(--muted);font-size:16px}
+  .grid3{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:820px){.grid3{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .card .n{font-family:var(--mono);color:var(--gold);font-size:13px}
+  .card h3{font-family:var(--display);font-weight:600;color:var(--bone);font-size:19px;margin:12px 0 8px}
+  .card p{color:var(--muted);font-size:14px}
+  .compliance{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .compliance span{font-family:var(--mono);font-size:12px;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 13px}
+
+  footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:13px}
+  footer .row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+  .mono{font-family:var(--mono);font-size:12px}
+  @media(prefers-reduced-motion:reduce){.verdict.show{animation:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap row">
+  <a class="brand" href="/"><svg width="24" height="24" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="#C8A86A" stroke-width="1.4"/><path d="M16 6 L24 22 H8 Z" fill="#C8A86A" opacity=".9"/><circle cx="16" cy="17.5" r="3.1" fill="#0c0f14"/></svg>Athena<b>Bot</b></a>
+  <div class="nav-right">a product by <a href="https://athenabot.ai">athenabot.ai</a></div>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">White-label Healthcare Voice AI</span>
+      <h1>A voice agent that <em>answers</em>, <em>books</em>, and <em>triages</em> every call.</h1>
+      <p class="lead">HIPAA-ready. Picks up 24/7, schedules and reschedules appointments, and routes each patient to the right level of care — escalating real emergencies to a human, instantly. Built to white-label and resell.</p>
+      <div class="pills"><span class="pill">24/7 answering</span><span class="pill">scheduling</span><span class="pill">safety-first triage</span><span class="pill">human escalation</span><span class="pill">partner-branded</span></div>
+    </div>
+
+    <div class="demo">
+      <div class="demo-top">
+        <span class="dot" style="background:#E0625B"></span><span class="dot" style="background:#E6B95C"></span><span class="dot" style="background:#7FB36B"></span>
+        <span class="demo-title">live triage · try it</span>
+      </div>
+      <div class="demo-body">
+        <label for="intake">What is the caller describing?</label>
+        <textarea id="intake" placeholder="e.g. I've had a sore throat and a cough for two days"></textarea>
+        <div class="ex">
+          <button data-ex="I have a cough and a sore throat for two days">routine</button>
+          <button data-ex="I've had a high fever for three days and can't keep fluids down">urgent</button>
+          <button data-ex="I have chest pain and shortness of breath">emergency</button>
+          <button data-ex="I need to refill my prescription">refill</button>
+        </div>
+        <button class="run" id="run">Run triage →</button>
+        <div class="out">
+          <div class="verdict" id="verdict">
+            <div class="vlevel" id="vlevel"></div>
+            <div class="vdisp" id="vdisp"></div>
+            <div class="vsay" id="vsay"></div>
+            <div class="vmeta" id="vmeta"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">How it works</span><h2>The agent calls these functions mid-conversation.</h2><p>The voice platform handles the talking. AthenaBot is the layer that makes decisions and takes action — the same calls you just triggered in the demo.</p></div>
+    <div class="grid3">
+      <div class="card"><div class="n">/ triage</div><h3>Route safely</h3><p>Every call runs through a clinician-reviewable decision tree. Red-flag symptoms escalate to a human immediately — caution is the default.</p></div>
+      <div class="card"><div class="n">/ schedule</div><h3>Book &amp; reschedule</h3><p>Finds the next open slot for the right care level and books it — same-day for urgent, standard otherwise. Adapters drop into your existing scheduler.</p></div>
+      <div class="card"><div class="n">/ escalate</div><h3>Hand off with context</h3><p>When a human is needed, the agent transfers the call with the full intake and reason attached — no repeating, no cold transfer.</p></div>
+    </div>
+    <div class="compliance"><span>HIPAA-ready architecture</span><span>No PHI in logs</span><span>Human-in-the-loop for emergencies</span><span>Clinician-owned rules</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">For partners</span><h2>Your brand on the line, our agent behind it.</h2><p>Resell AthenaBot as your own. White-label the voice, the number, and the look — the orchestration, triage, and scheduling run underneath.</p></div>
+    <div class="grid3" style="margin-top:30px">
+      <div class="card"><div class="n">/ 01</div><h3>White-label</h3><p>Your name, your greeting, your branding end to end.</p></div>
+      <div class="card"><div class="n">/ 02</div><h3>Multi-clinic</h3><p>One platform, many tenants — each with its own rules and schedule.</p></div>
+      <div class="card"><div class="n">/ 03</div><h3>Managed service</h3><p>Built for MSPs and integrators to deploy and support at scale.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap row">
+  <div class="brand" style="font-size:16px">Athena<b>Bot</b></div>
+  <div class="mono">© <span id="yr"></span> AUREVIA LLC · <a href="https://athenabot.ai" style="color:var(--gold)">athenabot.ai</a></div>
+  <div class="mono">hello@athenabot.ai</div>
+</div></footer>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  const $=(id)=>document.getElementById(id);
+  document.querySelectorAll(".ex button").forEach(b=>b.addEventListener("click",()=>{$("intake").value=b.dataset.ex;}));
+
+  async function triage(){
+    const intake = $("intake").value.trim();
+    if(!intake){ $("intake").focus(); return; }
+    $("run").textContent="Running…"; $("run").disabled=true;
+    try{
+      const r = await fetch("/api/run-triage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({intake})});
+      const d = await r.json();
+      const v=$("verdict");
+      v.className="verdict show bord-"+d.level;
+      $("vlevel").className="vlevel lvl-"+d.level;
+      $("vlevel").textContent=d.level;
+      $("vdisp").textContent=d.disposition;
+      $("vsay").textContent="“"+d.say+"”";
+      $("vmeta").textContent = d.matched ? ("matched on: “"+d.matched+"” · queue: "+d.queue) : ("no red flags found · queue: "+d.queue);
+    }catch(e){
+      const v=$("verdict"); v.className="verdict show bord-URGENT";
+      $("vlevel").className="vlevel lvl-URGENT"; $("vlevel").textContent="—";
+      $("vdisp").textContent="Couldn't reach the triage service."; $("vsay").textContent=""; $("vmeta").textContent="Is the server running?";
+    }finally{ $("run").textContent="Run triage →"; $("run").disabled=false; }
+  }
+  $("run").addEventListener("click",triage);
+</script>
+</body>
+</html>

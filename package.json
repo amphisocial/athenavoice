@@ -1,0 +1,14 @@
+{
+  "name": "athenabot-voice",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "White-label healthcare voice AI orchestration layer + product site (AthenaBot).",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.19.2" },
+  "license": "UNLICENSED"
+}
